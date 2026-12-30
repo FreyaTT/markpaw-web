@@ -780,7 +780,7 @@ function mountReviews({$, $$, tr,esc,icon,button,select,panel,shell,dialog,at,re
  const L=k=>labels[k]?tr(...labels[k]):'';
  const cats=['restaurant','park','hotel','pet_service'];
  const key='markpaw.web.reviews.v1';
- const msg=()=>tr('Private preview. Save a draft on this device. Publishing requires the connected site.','私密预览仅可在本机保存草稿。连接正式服务后才能发布。');
+ const msg=()=>tr('Review drafts stay on this device. You can’t publish reviews in this demo.','点评草稿只保存在这台设备上。演示版暂不支持公开发布点评。');
  let session=null,catalog={},ready=false,mail=false,busy=false,files={},guest={},awaiting='',serial=0,returning=null,chosen=null;
  let exit=()=>{};
  function authorize(mode,fn){returning={callback:fn};account(mode)}
@@ -2814,7 +2814,7 @@ function mountBusiness({$,tr,esc,button,select,panel,dialog,reviews,at,notify,re
  const entry=p=>B('open',checked(p)?center():tr('Manage this location? Claim it','管理这家门店？申请认领'),p.id,'link');
  function show(name,html,step=0){
   const steps=[tr('Location','选门店'),tr('Verification','核实身份'),tr('Policy','确认政策')];
-  panel(name,(demo?'<div class="bizDemo">'+tr('Private demo · Sample data only. Nothing is sent or saved.','私密演示 · 仅用示例资料，不发送、不保存。')+'</div>':'')+
+  panel(name,(demo?'<div class="bizDemo">'+tr('Demo · Use sample data only. Nothing is sent or saved.','入驻演示 · 请使用示例资料，填写的内容不会发送或保存。')+'</div>':'')+
   (step?'<div class="bizSteps">'+steps.map((s,i)=>'<span class="'+(step>=i+1?'done':'')+'">'+(i+1)+' '+s+'</span>').join('')+'</div>':'')+
   html+'<p id="bizError" role="alert"></p>','business');
  }
@@ -3377,7 +3377,7 @@ function mountVisits({$,tr:T,esc:E,button,select,icon,panel,reviews,dialog,busin
  function share(x){
   const url=demo?'':new URL('?unlock='+x.id,location.href).href;
   const s=[demo?T('MarkPaw · Sample proposal','MarkPaw · 演示提案'):'MarkPaw',name(x),when(x),terms(x),l(x.state),url].filter(Boolean).join('\n');
-  show(T('Share proposal','分享提案'),'<textarea id="vCopy" rows="7" readonly>'+E(s)+'</textarea>'+small(demo?T('Local preview shares text only. No participant details.','本地预览仅分享提案文字，不含参与者信息。'):T('Only public details are included.','仅包含公开信息。'))+primary('copy',T('Copy','复制'))+link('page',l('unlock'),x.id))
+  show(T('Share proposal','分享提案'),'<textarea id="vCopy" rows="7" readonly>'+E(s)+'</textarea>'+small(demo?T('This demo shares proposal text only. No participant details.','演示版仅分享提案文字，不含参与者信息。'):T('Only public details are included.','仅包含公开信息。'))+primary('copy',T('Copy','复制'))+link('page',l('unlock'),x.id))
  }
  function contribution(m){
   const cost=m.labor+m.cleaning,known=Number.isInteger(m.delta)&&Number.isInteger(m.margin);
